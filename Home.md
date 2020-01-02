@@ -90,16 +90,17 @@ When running as server, after receiving a packet through a registered callback (
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### get(ip, port, url)
+### get(ip, port, url, token)
 Wrapper of **send** for sending a GET request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
        * **port**: The IP of the port receiver
        * **url**:  The request URL (ex. "led/turnOn")
+       * **token**: (bytearray) The requestID byte array. The array length >= 0 and <=8. Default value: empty bytearray.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### put(ip, port, url, payloa, queryOption, content_format)
+### put(ip, port, url, payloa, queryOption, content_format, token)
 Wrapper of **send** for sending a PUT request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
@@ -108,10 +109,11 @@ Wrapper of **send** for sending a PUT request.
        * **payload**: The payload of the request. In case of a GET request, the payload is empty. Default: empty array.
        * **queryOption**: URI query for extra parameter passing. Refer to [CoapPacket definition](#CoapPacket). Default: None.
        * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_FORMAT.COAP_NONE
+       * **token**: (bytearray) The requestID byte array. The array length >= 0 and <=8. Default value: empty bytearray.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### post(ip, port, url, payload, queryOption, content_format)
+### post(ip, port, url, payload, queryOption, content_format, token)
 Wrapper of **send** for sending a POST request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
@@ -120,6 +122,7 @@ Wrapper of **send** for sending a POST request.
        * **payload**: The payload of the request. In case of a GET request, the payload is empty. Default: empty array.
        * **queryOption**: URI query for extra parameter passing. Refer to [CoapPacket definition](#CoapPacket). Default: None.
        * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_FORMAT.COAP_NONE
+       * **token**: (bytearray) The requestID byte array. The array length >= 0 and <=8. Default value: empty bytearray.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
