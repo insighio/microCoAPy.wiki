@@ -10,9 +10,9 @@ Contents:
 * **type**: message type (CON, NONCON, ACK, RESET) . [[CoAP message types](https://en.wikipedia.org/wiki/Constrained_Application_Protocol#Type_(2_bits))]
 * **code**: method code (GET, POST, PUT, DELETE) [[RFC7252 Section 5.8](https://tools.ietf.org/html/rfc7252#section-5.8)] 
 * **token**: random number used to match request/response pairs [[RFC7252 Section 5.3.1](https://tools.ietf.org/html/rfc7252#section-5.3.1)]
-* **payload**: The actual payload that will be transmitted. Its format depends on the **contentType**.
+* **payload**: The actual payload that will be transmitted. Its format depends on the **content_format**.
 * **messageid**: Used to detect message duplication and to match messages of type Acknowledgement/Reset to messages of type Confirmable/Non-confirmable [[RFC7252 Section 3](https://tools.ietf.org/html/rfc7252#section-3)]
-* **contentType**: indicates the representation format of the message payload [[RFC7252 Section 5.10.3](https://tools.ietf.org/html/rfc7252#section-5.10.3)]
+* **content_format**: indicates the representation format of the message payload [[RFC7252 Section 5.10.3](https://tools.ietf.org/html/rfc7252#section-5.10.3)]
 * **query**: URI query for extra parameter passing [[RFC7252 Section 5.10.1](https://tools.ietf.org/html/rfc7252#section-5.10.1)]
 * **options**: internal structure used for CoAP message formatting. [[RFC7252 Section 5.4](https://tools.ietf.org/html/rfc7252#section-5.4)]
 
@@ -59,7 +59,7 @@ When running as server, add callbacks for specific URLs. For a specific URL, onl
        * **requestUrl**: the URL that will be handled
        * **callback**: the callback that will be called if the requestUrl is requested.
 
-### send(self, ip, port, url, type, method, token, payload, content_type, queryOption)
+### send(self, ip, port, url, type, method, token, payload, content_format, queryOption)
 the generic function that creates and send a CoAP packet. It can be used directly, or it can be used indirectly through helper functions **get**, **put**, **post**.
   * [arguments]
        * **ip**: The IP of the packet receiver
@@ -69,12 +69,12 @@ the generic function that creates and send a CoAP packet. It can be used directl
        * **method**: The method code. Helper macro: coap_macros.COAP_METHOD. Refer to [CoapPacket definition](#CoapPacket).
        * **token**: (optional) token code that will be used for response/request matching. 0-8 bytes.
        * **payload**: The payload of the request. In case of a GET request, the payload is empty.
-       * **content_type**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket).
+       * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket).
        * **queryOption**: URI query for extra parameter passing. Refer to [CoapPacket definition](#CoapPacket).
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### sendResponse(ip, port, messageid, payload, code, contentType, token)
+### sendResponse(ip, port, messageid, payload, code, content_format, token)
 When running as server, after receiving a packet through a registered callback (**addIncomingRequestCallback**), use this function to respond back. 
 
 **Important**: the token MUST match in both request and response.
@@ -85,7 +85,7 @@ When running as server, after receiving a packet through a registered callback (
        * **messageid**: The message ID used for dublicate detection.
        * **payload**: The payload of the request. In case of a GET request, the payload is empty.
        * **code**: method code (GET, POST, PUT, DELETE)
-       * **content_type**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket).
+       * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket).
        * **token**: (optional) token code that will be used for response/request matching. 0-8 bytes.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
@@ -99,7 +99,7 @@ Wrapper of **send** for sending a GET request.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### put(ip, port, url, payloa, queryOption, contentType)
+### put(ip, port, url, payloa, queryOption, content_format)
 Wrapper of **send** for sending a PUT request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
@@ -107,11 +107,11 @@ Wrapper of **send** for sending a PUT request.
        * **url**:  The request URL (ex. "led/turnOn")
        * **payload**: The payload of the request. In case of a GET request, the payload is empty. Default: empty array.
        * **queryOption**: URI query for extra parameter passing. Refer to [CoapPacket definition](#CoapPacket). Default: None.
-       * **content_type**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_TYPE.COAP_NONE
+       * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_FORMAT.COAP_NONE
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### post(ip, port, url, payload, queryOption, contentType)
+### post(ip, port, url, payload, queryOption, content_format)
 Wrapper of **send** for sending a POST request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
@@ -119,7 +119,7 @@ Wrapper of **send** for sending a POST request.
        * **url**:  The request URL (ex. "led/turnOn")
        * **payload**: The payload of the request. In case of a GET request, the payload is empty. Default: empty array.
        * **queryOption**: URI query for extra parameter passing. Refer to [CoapPacket definition](#CoapPacket). Default: None.
-       * **content_type**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_TYPE.COAP_NONE
+       * **content_format**: The format of the message payload. Refer to [CoapPacket definition](#CoapPacket). Default: COAP_CONTENT_FORMAT.COAP_NONE
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
