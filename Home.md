@@ -99,7 +99,7 @@ Wrapper of **send** for sending a GET request.
   * [returns]
       * **message id** (int): If the message is sent successfully the function returns the **messageid**. If it fails, it returns 0.
 
-### put(ip, port, url, payloa, queryOption contentType)
+### put(ip, port, url, payloa, queryOption, contentType)
 Wrapper of **send** for sending a PUT request. 
   * [arguments]
        * **ip**: The IP of the packet receiver
